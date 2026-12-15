@@ -1,7 +1,9 @@
 # BR Comunicações
 
 - `/` — site público da agência BR Comunicações.
-- `/admin/` — organizador interno (Brbeauty) de tarefas e produção de conteúdo.
+- `/admin/` — painel da equipe (login, clientes, produção, resultados) com Supabase.
+- `/admin-antigo/` — organizador antigo (dados salvos no navegador).
+- `supabase/schema.sql` — estrutura do banco.
 
 ## Organizador interno (/admin) 🌷
 

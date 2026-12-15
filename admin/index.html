@@ -1,34 +1,395 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#a64f65">
-  <meta name="description" content="Um espaço leve para organizar clientes, conteúdos e entregas.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Brbeauty">
-  <meta name="robots" content="noindex">
-  <title>Meu dia · Brbeauty</title>
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script type="module" src="assets/js/app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a1622">
+<title>Painel · BR Comunicações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#ff5fa2;--rosa-c:#ffe3ef;--fundo:#fff5f9;--tinta:#2a1622;--cinza:#7b6470;--linha:#f3d6e3;--azul:#5fd6dc;--ok:#2e9e6b;--alerta:#d9822b;--erro:#d64545;--raio:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--fundo);color:var(--tinta);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif}
+.oculto{display:none!important}
+.btn{background:var(--rosa);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:700}
+.btn.sec{background:#fff;color:var(--tinta);border:1.5px solid var(--linha)}
+.btn.peq{padding:7px 14px;font-size:.88rem}
+.btn:disabled{opacity:.6}
+input,select,textarea{width:100%;border:1.5px solid var(--linha);border-radius:12px;padding:11px 13px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rosa);border-color:transparent}
+label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 6px;color:var(--cinza)}
+.check{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--tinta)}
+.check input{width:auto}
+
+/* login */
+#tela-login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--rosa-c),var(--fundo) 60%,#e4f8f9)}
+.caixa{background:#fff;border-radius:26px;padding:34px;width:min(400px,100%);box-shadow:0 20px 50px rgba(42,22,34,.12)}
+.caixa h1{font-size:1.7rem}
+.caixa h1 span{color:var(--rosa)}
+.caixa p{color:var(--cinza);margin:6px 0 10px}
+.caixa .btn{width:100%;margin-top:18px}
+.troca{background:none;border:0;color:var(--rosa);font-weight:700;margin-top:14px;width:100%}
+.msg{margin-top:12px;font-size:.92rem;padding:10px 12px;border-radius:10px;background:var(--rosa-c)}
+.msg:empty{display:none}
+
+/* app */
+header.topo{background:var(--tinta);color:#fff;padding:14px 0;position:sticky;top:0;z-index:10}
+.wrap{width:min(1100px,94%);margin:0 auto}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topo h1{font-size:1.2rem}
+.topo h1 span{color:var(--rosa)}
+.topo small{color:#e9d6df;margin-right:10px}
+.abas{display:flex;gap:6px;overflow-x:auto;padding:16px 0 4px}
+.aba{border:0;background:#fff;border:1.5px solid var(--linha);padding:9px 16px;border-radius:999px;font-weight:700;white-space:nowrap}
+.aba[aria-selected="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+main{padding:16px 0 90px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 16px;flex-wrap:wrap}
+.cab h2{font-size:1.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:4px}
+.card .sub{color:var(--cinza);font-size:.9rem}
+.card .linha{display:flex;justify-content:space-between;margin-top:10px;font-size:.92rem;gap:8px}
+.card .acoes{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.selo{display:inline-block;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rosa-c);color:#b0216a}
+.selo.ok{background:#dff5ea;color:var(--ok)}.selo.alerta{background:#fdebd8;color:var(--alerta)}.selo.erro{background:#fbe0e0;color:var(--erro)}.selo.az{background:#dcf6f7;color:#1d6b70}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.num{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:16px}
+.num strong{display:block;font-family:"Fraunces",serif;font-size:1.8rem}
+.num small{color:var(--cinza)}
+.num.escuro{background:var(--tinta);color:#fff;border:0}.num.escuro small{color:#e9d6df}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.coluna{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:12px;min-height:120px}
+.coluna h3{font-size:.95rem;font-family:"DM Sans",sans-serif;display:flex;justify-content:space-between;margin-bottom:10px}
+.tarefa{border:1px solid var(--linha);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--fundo)}
+.tarefa strong{display:block;margin-bottom:4px}
+.tarefa .meta{font-size:.8rem;color:var(--cinza);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tarefa .mover{display:flex;gap:6px;margin-top:10px}
+.tarefa .mover button{flex:1;border:1px solid var(--linha);background:#fff;border-radius:10px;padding:6px;font-size:.8rem}
+.vazio{color:var(--cinza);text-align:center;padding:30px;background:#fff;border:1px dashed var(--linha);border-radius:var(--raio)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha)}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--linha);font-size:.92rem}
+th{background:var(--fundo);color:var(--cinza);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.tabela{overflow-x:auto}
+dialog{border:0;border-radius:24px;padding:0;width:min(480px,94%);box-shadow:0 30px 70px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(42,22,34,.5)}
+dialog form{padding:26px}
+dialog h2{font-size:1.4rem;margin-bottom:6px}
+dialog .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;z-index:50}
+@media(max-width:700px){.resumo{grid-template-columns:1fr 1fr}.kanban{grid-template-columns:repeat(4,80%)}.topo small{display:none}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Pular para o conteúdo</a>
-  <aside class="sidebar" aria-label="Identidade e navegação">
-    <a class="brand" href="#hoje"><span class="brand-mark" aria-hidden="true">B.</span><span>Brbeauty<small>um dia de cada vez</small></span></a>
-    <nav aria-label="Navegação principal" id="navigation"></nav>
-    <div class="sidebar-note"><span aria-hidden="true">♡</span><p>Mais espaço para criar.<br>Mais leveza para viver.</p></div>
-    <button class="text-button backup-trigger" type="button">Backup e dados</button>
-  </aside>
-  <div class="workspace">
-    <header class="topbar"><a class="topbar-brand" href="#hoje">Brbeauty<span>crie, organize, floresça</span></a><button class="avatar backup-trigger" aria-label="Abrir backup e dados" type="button">R</button></header>
-    <main id="main" tabindex="-1"></main>
-    <footer class="page-footer">Feito para uma rotina mais leve <span aria-hidden="true">♡</span><span>Dados salvos neste navegador</span></footer>
+
+<section id="tela-login" class="oculto">
+  <form class="caixa" id="form-login">
+    <h1>BR <span>Comunicações</span></h1>
+    <p id="login-sub">Entre no painel da equipe.</p>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" required autocomplete="email">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" required minlength="6" autocomplete="current-password">
+    <div id="campo-nome" class="oculto"><label for="nome">Seu nome</label><input id="nome" autocomplete="name"></div>
+    <button class="btn" id="btn-login">Entrar</button>
+    <button type="button" class="troca" id="troca-modo">Primeiro acesso? Criar conta</button>
+    <div class="msg" id="login-msg"></div>
+  </form>
+</section>
+
+<section id="tela-espera" class="oculto">
+  <div id="tela-login-like" style="min-height:100vh;display:grid;place-items:center;padding:24px">
+    <div class="caixa">
+      <h1>Quase lá ✨</h1>
+      <p>Sua conta foi criada, mas ainda precisa ser liberada para a equipe. Avise o Guilherme para liberar seu acesso.</p>
+      <button class="btn sec" data-sair>Sair</button>
+    </div>
   </div>
-  <dialog id="editor" aria-labelledby="dialog-title"><form id="editor-form"><header class="dialog-header"><h2 id="dialog-title"></h2><button type="button" class="icon-button" data-close aria-label="Fechar formulário">×</button></header><div id="form-fields"></div><p class="form-error" role="alert" id="form-error"></p><footer class="dialog-actions"><button type="button" class="secondary" data-close>Cancelar</button><button type="submit" class="primary">Salvar</button></footer></form></dialog>
-  <dialog id="backup-dialog" aria-labelledby="backup-title"><header class="dialog-header"><h2 id="backup-title">Seus dados, com você</h2><button type="button" class="icon-button" data-close aria-label="Fechar backup">×</button></header><p>Esta versão salva tudo neste navegador. iPhone e iPad não sincronizam automaticamente. Exporte um backup para guardar ou transferir seus registros.</p><button type="button" class="primary" id="export">Exportar backup (.json)</button><hr><label for="import">Restaurar um backup</label><p class="muted">A restauração substitui os registros deste navegador. Antes, exporte os dados atuais.</p><input type="file" id="import" accept="application/json,.json"><p id="backup-error" role="alert"></p></dialog>
-  <div class="toast" role="status" aria-live="polite" id="toast" hidden></div>
-  <noscript>Ative o JavaScript para usar sua agenda. Seus dados permanecem no navegador.</noscript>
+</section>
+
+<section id="tela-app" class="oculto">
+  <header class="topo"><div class="wrap"><h1>BR <span>Painel</span></h1><div><small id="ola"></small><button class="btn peq sec" data-sair>Sair</button></div></div></header>
+  <div class="wrap">
+    <nav class="abas" role="tablist">
+      <button class="aba" role="tab" data-aba="inicio" aria-selected="true">Início</button>
+      <button class="aba" role="tab" data-aba="producao">Produção</button>
+      <button class="aba" role="tab" data-aba="clientes">Clientes</button>
+      <button class="aba" role="tab" data-aba="resultados">Resultados</button>
+    </nav>
+    <main id="conteudo"></main>
+  </div>
+</section>
+
+<dialog id="dlg-cliente"><form method="dialog" id="form-cliente">
+  <h2 id="dlg-cliente-titulo">Cliente</h2>
+  <input type="hidden" name="id">
+  <label>Nome</label><input name="nome" required>
+  <div class="duas"><div><label>Segmento</label><input name="segmento"></div><div><label>Instagram (@)</label><input name="instagram" placeholder="sem @"></div></div>
+  <label>Contato (WhatsApp / responsável)</label><input name="contato">
+  <label>Serviços (separados por vírgula)</label><input name="servicos" placeholder="social media, vídeos, tráfego">
+  <div class="duas"><div><label>Valor mensal (R$)</label><input name="valor_mensal" type="number" step="0.01" min="0"></div><div><label>Dia do pagamento</label><input name="dia_pagamento" type="number" min="1" max="31"></div></div>
+  <label>Conteúdo programado até</label><input name="programado_ate" type="date">
+  <label>Observações</label><textarea name="observacoes" rows="3"></textarea>
+  <label class="check"><input type="checkbox" name="ativo" checked> Cliente ativo</label>
+  <div class="rodape"><button class="btn sec" value="cancelar" formnovalidate>Cancelar</button><button class="btn" value="salvar">Salvar</button></div>
+</form></dialog>
+
+<dialog id="dlg-tarefa"><form method="dialog" id="form-tarefa">
+  <h2>Tarefa</h2>
+  <input type="hidden" name="id">
+  <label>O que fazer</label><input name="titulo" required placeholder="Ex.: Editar reels da semana">
+  <label>Cliente</label><select name="cliente_id"></select>
+  <div class="duas"><div><label>Prazo</label><input name="prazo" type="date"></div><div><label>Prioridade</label><select name="prioridade"><option value="baixa">Baixa</option><option value="normal" selected>Normal</option><option value="alta">Alta</option></select></div></div>
+  <div class="duas"><div><label>Etapa</label><select name="etapa"><option value="a_fazer">A fazer</option><option value="em_producao">Em produção</option><option value="aprovacao">Aprovação</option><option value="programado">Programado</option><option value="concluido">Concluído</option></select></div><div><label>Responsável</label><select name="responsavel"></select></div></div>
+  <div class="rodape"><button class="btn sec" value="excluir" id="btn-excluir-tarefa" formnovalidate>Excluir</button><button class="btn sec" value="cancelar" formnovalidate>Cancelar</button><button class="btn" value="salvar">Salvar</button></div>
+</form></dialog>
+
+<dialog id="dlg-resultado"><form method="dialog" id="form-resultado">
+  <h2>Resultado do mês</h2>
+  <input type="hidden" name="id">
+  <label>Cliente</label><select name="cliente_id" required></select>
+  <label>Mês</label><input name="mes" type="month" required>
+  <div class="duas"><div><label>Seguidores</label><input name="seguidores" type="number" min="0"></div><div><label>Alcance</label><input name="alcance" type="number" min="0"></div></div>
+  <label>Mensagens / contatos</label><input name="mensagens" type="number" min="0">
+  <label>Destaque do mês</label><textarea name="destaque" rows="2" placeholder="Ex.: Reel com 20 mil visualizações"></textarea>
+  <label class="check"><input type="checkbox" name="mostrar_no_site"> Mostrar no site público</label>
+  <div class="rodape"><button class="btn sec" value="cancelar" formnovalidate>Cancelar</button><button class="btn" value="salvar">Salvar</button></div>
+</form></dialog>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const sb = createClient("https://qphtqrphpgvuwysxpmqz.supabase.co", "sb_publishable_hhjzvYfP0Kb3sE-juy4q4Q_8VHY1GC6");
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = v => v == null ? "—" : Number(v).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const hoje = () => new Date().toISOString().slice(0,10);
+const dataBR = d => d ? new Date(d + "T12:00").toLocaleDateString("pt-BR", {day:"2-digit", month:"short"}) : "sem prazo";
+const mesBR = d => new Date(d + "T12:00").toLocaleDateString("pt-BR", {month:"long", year:"numeric"});
+const toast = t => { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.append(el); setTimeout(() => el.remove(), 2600); };
+const ETAPAS = [["a_fazer","A fazer"],["em_producao","Em produção"],["aprovacao","Aprovação"],["programado","Programado"]];
+
+let estado = { aba: "inicio", clientes: [], tarefas: [], resultados: [], equipe: [], user: null };
+let modoCadastro = false;
+
+function mostrar(id){ ["tela-login","tela-espera","tela-app"].forEach(t => $("#"+t).classList.toggle("oculto", t !== id)); }
+
+// ---------- login ----------
+$("#troca-modo").onclick = () => {
+  modoCadastro = !modoCadastro;
+  $("#campo-nome").classList.toggle("oculto", !modoCadastro);
+  $("#btn-login").textContent = modoCadastro ? "Criar conta" : "Entrar";
+  $("#troca-modo").textContent = modoCadastro ? "Já tenho conta. Entrar" : "Primeiro acesso? Criar conta";
+  $("#login-sub").textContent = modoCadastro ? "Crie sua conta da equipe." : "Entre no painel da equipe.";
+  $("#login-msg").textContent = "";
+};
+$("#form-login").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("#email").value.trim(), password = $("#senha").value;
+  $("#btn-login").disabled = true; $("#login-msg").textContent = "";
+  const { error, data } = modoCadastro
+    ? await sb.auth.signUp({ email, password, options: { data: { nome: $("#nome").value.trim() }, emailRedirectTo: location.href } })
+    : await sb.auth.signInWithPassword({ email, password });
+  $("#btn-login").disabled = false;
+  if (error) { $("#login-msg").textContent = traduz(error.message); return; }
+  if (modoCadastro && !data.session) $("#login-msg").textContent = "Conta criada! Confirme pelo link que chegou no seu e-mail e depois entre.";
+};
+function traduz(m){
+  if (/Invalid login/i.test(m)) return "E-mail ou senha incorretos.";
+  if (/Email not confirmed/i.test(m)) return "Confirme seu e-mail pelo link que enviamos antes de entrar.";
+  if (/already registered/i.test(m)) return "Esse e-mail já tem conta. Use Entrar.";
+  if (/at least 6/i.test(m)) return "A senha precisa ter pelo menos 6 caracteres.";
+  return m;
+}
+document.querySelectorAll("[data-sair]").forEach(b => b.onclick = () => sb.auth.signOut());
+
+sb.auth.onAuthStateChange((_ev, session) => iniciar(session));
+async function iniciar(session){
+  if (!session) { estado.user = null; mostrar("tela-login"); return; }
+  if (estado.user?.id === session.user.id) return;
+  estado.user = session.user;
+  const { data: ok } = await sb.rpc("is_equipe");
+  if (!ok) { mostrar("tela-espera"); return; }
+  $("#ola").textContent = "Oi, " + (session.user.user_metadata?.nome || session.user.email.split("@")[0]) + " ♡";
+  mostrar("tela-app");
+  await carregar();
+}
+
+async function carregar(){
+  const [c, t, r, e] = await Promise.all([
+    sb.from("clientes").select("*").order("nome"),
+    sb.from("tarefas").select("*").order("prazo", { nullsFirst: false }),
+    sb.from("resultados").select("*").order("mes", { ascending: false }),
+    sb.from("equipe").select("*").order("nome"),
+  ]);
+  const erro = c.error || t.error || r.error || e.error;
+  if (erro) { toast("Erro ao carregar: " + erro.message); return; }
+  Object.assign(estado, { clientes: c.data, tarefas: t.data, resultados: r.data, equipe: e.data });
+  render();
+}
+
+// ---------- abas ----------
+document.querySelectorAll(".aba").forEach(b => b.onclick = () => {
+  estado.aba = b.dataset.aba;
+  document.querySelectorAll(".aba").forEach(x => x.setAttribute("aria-selected", x === b));
+  render();
+});
+const nomeCliente = id => estado.clientes.find(c => c.id === id)?.nome || "Sem cliente";
+const nomeEquipe = id => estado.equipe.find(p => p.user_id === id)?.nome || "";
+
+function render(){
+  const v = { inicio, producao, clientes, resultados }[estado.aba];
+  $("#conteudo").innerHTML = v();
+  ligar();
+}
+
+function cartaoTarefa(t){
+  const atrasada = t.prazo && t.prazo < hoje() && t.etapa !== "concluido";
+  const i = ETAPAS.findIndex(([k]) => k === t.etapa);
+  return `<div class="tarefa">
+    <strong>${esc(t.titulo)}</strong>
+    <div class="meta"><span>${esc(nomeCliente(t.cliente_id))}</span>·<span class="selo ${atrasada ? "erro" : t.prazo === hoje() ? "alerta" : ""}">${atrasada ? "atrasada · " : ""}${dataBR(t.prazo)}</span>${t.prioridade === "alta" ? '<span class="selo erro">alta</span>' : ""}${t.responsavel ? `<span>${esc(nomeEquipe(t.responsavel))}</span>` : ""}</div>
+    <div class="mover">
+      ${i > 0 ? `<button data-mover="${t.id}" data-para="${ETAPAS[i-1][0]}">← ${ETAPAS[i-1][1]}</button>` : ""}
+      ${i < ETAPAS.length - 1 ? `<button data-mover="${t.id}" data-para="${ETAPAS[i+1][0]}">${ETAPAS[i+1][1]} →</button>` : `<button data-mover="${t.id}" data-para="concluido">Concluir ✓</button>`}
+      <button data-editar-tarefa="${t.id}" aria-label="Editar">✎</button>
+    </div></div>`;
+}
+
+function inicio(){
+  const abertas = estado.tarefas.filter(t => t.etapa !== "concluido");
+  const hojeT = abertas.filter(t => t.prazo && t.prazo <= hoje());
+  const ativos = estado.clientes.filter(c => c.ativo);
+  const receita = ativos.reduce((s, c) => s + (Number(c.valor_mensal) || 0), 0);
+  const limite = new Date(Date.now() + 7 * 864e5).toISOString().slice(0,10);
+  const radar = ativos.filter(c => !c.programado_ate || c.programado_ate <= limite);
+  const diaHoje = new Date().getDate();
+  const pagamentos = ativos.filter(c => c.dia_pagamento && c.dia_pagamento >= diaHoje && c.dia_pagamento <= diaHoje + 7);
+  return `
+  <div class="cab"><h2>Hoje</h2><button class="btn" data-nova-tarefa>+ Tarefa</button></div>
+  <div class="resumo">
+    <div class="num escuro"><strong>${hojeT.length}</strong><small>para hoje / atrasadas</small></div>
+    <div class="num"><strong>${abertas.length}</strong><small>tarefas abertas</small></div>
+    <div class="num"><strong>${ativos.length}</strong><small>clientes ativos</small></div>
+    <div class="num"><strong>${brl(receita)}</strong><small>receita mensal</small></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Para hoje</h3>${hojeT.map(cartaoTarefa).join("") || '<p class="sub">Nada atrasado. ✨</p>'}</div>
+    <div class="card"><h3>No radar</h3><p class="sub">Clientes com conteúdo programado vencendo em até 7 dias.</p>
+      ${radar.map(c => `<div class="linha"><span>${esc(c.nome)}</span><span class="selo ${c.programado_ate && c.programado_ate >= hoje() ? "alerta" : "erro"}">${c.programado_ate ? "até " + dataBR(c.programado_ate) : "sem programação"}</span></div>`).join("") || '<p class="sub" style="margin-top:10px">Tudo programado.</p>'}</div>
+    <div class="card"><h3>Pagamentos da semana</h3>
+      ${pagamentos.map(c => `<div class="linha"><span>${esc(c.nome)} · dia ${c.dia_pagamento}</span><strong>${brl(c.valor_mensal)}</strong></div>`).join("") || '<p class="sub" style="margin-top:10px">Nenhum pagamento nos próximos 7 dias.</p>'}</div>
+  </div>`;
+}
+
+function producao(){
+  const abertas = estado.tarefas.filter(t => t.etapa !== "concluido");
+  return `<div class="cab"><h2>Produção</h2><button class="btn" data-nova-tarefa>+ Tarefa</button></div>
+  <div class="kanban">${ETAPAS.map(([k, n]) => {
+    const l = abertas.filter(t => t.etapa === k);
+    return `<div class="coluna"><h3>${n}<span class="selo">${l.length}</span></h3>${l.map(cartaoTarefa).join("") || '<p class="sub" style="font-size:.85rem">Vazio</p>'}</div>`;
+  }).join("")}</div>`;
+}
+
+function clientes(){
+  return `<div class="cab"><h2>Clientes</h2><button class="btn" data-novo-cliente>+ Cliente</button></div>
+  <div class="cards">${estado.clientes.map(c => `<div class="card">
+    <h3>${esc(c.nome)} ${c.ativo ? "" : '<span class="selo">inativo</span>'}</h3>
+    <div class="sub">${esc(c.segmento || "")}${c.instagram ? ` · <a href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">@${esc(c.instagram)}</a>` : ""}</div>
+    <div class="linha"><span>Mensalidade</span><strong>${brl(c.valor_mensal)}</strong></div>
+    <div class="linha"><span>Pagamento</span><span>${c.dia_pagamento ? "todo dia " + c.dia_pagamento : "—"}</span></div>
+    <div class="linha"><span>Programado até</span><span>${c.programado_ate ? dataBR(c.programado_ate) : "—"}</span></div>
+    ${c.servicos?.length ? `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${c.servicos.map(s => `<span class="selo az">${esc(s)}</span>`).join("")}</div>` : ""}
+    <div class="acoes"><button class="btn peq sec" data-editar-cliente="${c.id}">Editar</button></div>
+  </div>`).join("") || '<div class="vazio">Nenhum cliente ainda.</div>'}</div>`;
+}
+
+function resultados(){
+  return `<div class="cab"><h2>Resultados</h2><button class="btn" data-novo-resultado>+ Resultado</button></div>
+  <p class="sub" style="margin:-6px 0 14px;color:var(--cinza)">Anote os números de cada cliente todo mês. Marque "no site" para aparecer no site público (valores nunca aparecem).</p>
+  ${estado.resultados.length ? `<div class="tabela"><table><thead><tr><th>Cliente</th><th>Mês</th><th>Seguidores</th><th>Alcance</th><th>Mensagens</th><th>Site</th><th></th></tr></thead><tbody>
+  ${estado.resultados.map(r => `<tr><td>${esc(nomeCliente(r.cliente_id))}</td><td>${mesBR(r.mes)}</td><td>${r.seguidores ?? "—"}</td><td>${r.alcance ?? "—"}</td><td>${r.mensagens ?? "—"}</td><td>${r.mostrar_no_site ? '<span class="selo ok">no site</span>' : '<span class="selo">interno</span>'}</td><td><button class="btn peq sec" data-editar-resultado="${r.id}">Editar</button></td></tr>`).join("")}
+  </tbody></table></div>` : '<div class="vazio">Nenhum resultado ainda. Comece anotando os números deste mês de cada cliente.</div>'}`;
+}
+
+// ---------- ações ----------
+function opcoesClientes(sel, vazio){ sel.innerHTML = (vazio ? '<option value="">Sem cliente</option>' : "") + estado.clientes.filter(c => c.ativo).map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join(""); }
+function preencher(form, obj){ for (const el of form.elements) { if (!el.name) continue; const v = obj[el.name]; if (el.type === "checkbox") el.checked = !!v; else el.value = v ?? ""; } }
+function ler(form){ const o = {}; for (const el of form.elements) { if (!el.name) continue; o[el.name] = el.type === "checkbox" ? el.checked : (el.value === "" ? null : el.value); } return o; }
+
+async function salvar(tabela, dados){
+  const id = dados.id; delete dados.id;
+  const q = id ? sb.from(tabela).update(dados).eq("id", id) : sb.from(tabela).insert(dados);
+  const { error } = await q;
+  if (error) { toast("Não salvou: " + error.message); return false; }
+  toast("Salvo ✓"); await carregar(); return true;
+}
+
+function abrirCliente(c = { ativo: true }){
+  const f = $("#form-cliente"); preencher(f, { ...c, servicos: (c.servicos || []).join(", ") });
+  $("#dlg-cliente-titulo").textContent = c.id ? "Editar cliente" : "Novo cliente";
+  $("#dlg-cliente").returnValue = ""; $("#dlg-cliente").showModal();
+}
+$("#dlg-cliente").onclose = async () => {
+  if ($("#dlg-cliente").returnValue !== "salvar") return;
+  const d = ler($("#form-cliente"));
+  d.servicos = d.servicos ? d.servicos.split(",").map(s => s.trim()).filter(Boolean) : [];
+  if (d.instagram) d.instagram = d.instagram.replace(/^@/, "").trim();
+  await salvar("clientes", d);
+};
+
+function abrirTarefa(t = { prioridade: "normal", etapa: "a_fazer", responsavel: estado.user.id }){
+  const f = $("#form-tarefa");
+  opcoesClientes(f.cliente_id, true);
+  f.responsavel.innerHTML = '<option value="">Ninguém</option>' + estado.equipe.map(p => `<option value="${p.user_id}">${esc(p.nome)}</option>`).join("");
+  preencher(f, t);
+  $("#btn-excluir-tarefa").classList.toggle("oculto", !t.id);
+  $("#dlg-tarefa").returnValue = ""; $("#dlg-tarefa").showModal();
+}
+$("#dlg-tarefa").onclose = async () => {
+  const v = $("#dlg-tarefa").returnValue, d = ler($("#form-tarefa"));
+  if (v === "excluir" && d.id) {
+    if (!confirm("Excluir esta tarefa?")) return;
+    const { error } = await sb.from("tarefas").delete().eq("id", d.id);
+    if (error) toast("Não excluiu: " + error.message); else { toast("Tarefa excluída"); await carregar(); }
+    return;
+  }
+  if (v !== "salvar") return;
+  d.concluido_em = d.etapa === "concluido" ? new Date().toISOString() : null;
+  await salvar("tarefas", d);
+};
+
+function abrirResultado(r){
+  const f = $("#form-resultado"); opcoesClientes(f.cliente_id, false);
+  preencher(f, r ? { ...r, mes: r.mes.slice(0,7) } : { mes: hoje().slice(0,7) });
+  $("#dlg-resultado").returnValue = ""; $("#dlg-resultado").showModal();
+}
+$("#dlg-resultado").onclose = async () => {
+  if ($("#dlg-resultado").returnValue !== "salvar") return;
+  const d = ler($("#form-resultado")); d.mes = d.mes + "-01";
+  await salvar("resultados", d);
+};
+
+function ligar(){
+  document.querySelectorAll("[data-nova-tarefa]").forEach(b => b.onclick = () => abrirTarefa());
+  document.querySelectorAll("[data-novo-cliente]").forEach(b => b.onclick = () => abrirCliente());
+  document.querySelectorAll("[data-novo-resultado]").forEach(b => b.onclick = () => abrirResultado());
+  document.querySelectorAll("[data-editar-cliente]").forEach(b => b.onclick = () => abrirCliente(estado.clientes.find(c => c.id === b.dataset.editarCliente)));
+  document.querySelectorAll("[data-editar-tarefa]").forEach(b => b.onclick = () => abrirTarefa(estado.tarefas.find(t => t.id === b.dataset.editarTarefa)));
+  document.querySelectorAll("[data-editar-resultado]").forEach(b => b.onclick = () => abrirResultado(estado.resultados.find(r => r.id === b.dataset.editarResultado)));
+  document.querySelectorAll("[data-mover]").forEach(b => b.onclick = async () => {
+    const para = b.dataset.para;
+    const { error } = await sb.from("tarefas").update({ etapa: para, concluido_em: para === "concluido" ? new Date().toISOString() : null }).eq("id", b.dataset.mover);
+    if (error) toast("Não moveu: " + error.message); else { if (para === "concluido") toast("Concluída ✓"); await carregar(); }
+  });
+}
+</script>
 </body>
 </html>

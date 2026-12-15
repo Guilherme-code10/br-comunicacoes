@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {coverage, transition, createSeed, validateData, validDate} from '../admin/assets/js/model.js';
+import {coverage, transition, createSeed, validateData, validDate} from '../admin-antigo/assets/js/model.js';
 test('coverage changes on exact renewal boundaries',()=>{
   assert.equal(coverage('2026-11-10','2026-11-11').label,'Revisar');
   assert.equal(coverage('2026-11-11','2026-11-11').label,'Renovar');

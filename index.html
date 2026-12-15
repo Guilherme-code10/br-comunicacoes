@@ -124,6 +124,8 @@
   .reel small{font-weight:500;opacity:.9;font-size:.8rem}
   @media (max-width:900px){.reels{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:600px){.reels{grid-template-columns:repeat(2,1fr)}}
+  .oculto{display:none}
+  .res-num{font-family:"Fraunces",serif;font-size:2rem;color:var(--rosa);line-height:1.1}
   footer{padding:36px 0;text-align:center;color:var(--cinza);font-size:.9rem}
 
   .zap{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:30}
@@ -263,6 +265,17 @@
   </section>
 
 
+
+  <section id="resultados" class="oculto" style="padding-top:0">
+    <div class="wrap">
+      <div class="titulo revela vis">
+        <span class="tag">Resultados</span>
+        <h2>Números que falam por nós</h2>
+      </div>
+      <div class="servicos" id="lista-resultados"></div>
+    </div>
+  </section>
+
   <section id="videos" style="padding-top:0">
     <div class="wrap">
       <div class="titulo revela">
@@ -329,6 +342,20 @@
   const link = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MSG)}`;
   document.querySelectorAll("[data-zap]").forEach(a => { a.href = link; a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("ano").textContent = new Date().getFullYear();
+
+  // Resultados marcados como "mostrar no site" no painel
+  fetch("https://qphtqrphpgvuwysxpmqz.supabase.co/rest/v1/rpc/vitrine", { method: "POST", headers: { apikey: "sb_publishable_hhjzvYfP0Kb3sE-juy4q4Q_8VHY1GC6", "Content-Type": "application/json" }, body: "{}" })
+    .then(r => r.ok ? r.json() : []).then(lista => {
+      if (!lista.length) return;
+      const fmt = n => n == null ? null : Number(n).toLocaleString("pt-BR");
+      const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      document.getElementById("lista-resultados").innerHTML = lista.slice(0, 6).map(r => {
+        const nums = [["seguidores", r.seguidores], ["de alcance", r.alcance], ["mensagens", r.mensagens]].filter(([, v]) => v != null);
+        const mes = new Date(r.mes + "T12:00").toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+        return `<div class="servico"><h3>${esc(r.nome)}</h3><p style="margin-bottom:12px">${esc(r.segmento || "")} · ${mes}</p>${nums.map(([l, v]) => `<div style="margin-top:8px"><div class="res-num">${fmt(v)}</div><small>${l}</small></div>`).join("")}${r.destaque ? `<p style="margin-top:12px">${esc(r.destaque)}</p>` : ""}</div>`;
+      }).join("");
+      document.getElementById("resultados").classList.remove("oculto");
+    }).catch(() => {});
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll(".revela").forEach(el => io.observe(el));
 </script>
