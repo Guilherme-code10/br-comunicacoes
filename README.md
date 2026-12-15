@@ -1,4 +1,9 @@
-# Brbeauty 🌷
+# BR Comunicações
+
+- `/` — site público da agência BR Comunicações.
+- `/admin/` — organizador interno (Brbeauty) de tarefas e produção de conteúdo.
+
+## Organizador interno (/admin) 🌷
 
 Organizador de tarefas e produção de conteúdo com visual rosa, desenvolvido para iPhone, iPad e desktop. HTML semântico, CSS responsivo e JavaScript em módulos, sem bibliotecas externas ou etapa de build.
 
