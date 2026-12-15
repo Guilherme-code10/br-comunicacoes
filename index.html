@@ -115,6 +115,15 @@
   .cta .btn{background:#fff;color:var(--tinta);box-shadow:none}
   .cta .contatos{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-weight:500}
 
+  .perfil{color:#ffc2dc;font-weight:700;font-size:.92rem;text-decoration:none}
+  .perfil:hover{text-decoration:underline}
+  .reels{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .reel{aspect-ratio:9/16;border-radius:20px;text-decoration:none;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;background:linear-gradient(160deg,#ffb3d1,#ff5fa2 60%,#c2185b);transition:transform .2s}
+  .reel:nth-child(even){background:linear-gradient(160deg,#c9f6f7,#5fd6dc 55%,#2a8f96)}
+  .reel:hover{transform:translateY(-4px)}
+  .reel small{font-weight:500;opacity:.9;font-size:.8rem}
+  @media (max-width:900px){.reels{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:600px){.reels{grid-template-columns:repeat(2,1fr)}}
   footer{padding:36px 0;text-align:center;color:var(--cinza);font-size:.9rem}
 
   .zap{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2);z-index:30}
@@ -150,6 +159,7 @@
     <ul>
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#clientes">Clientes</a></li>
+      <li><a href="#videos">Vídeos</a></li>
       <li><a href="#como">Como funciona</a></li>
       <li><a href="#sobre">Sobre</a></li>
     </ul>
@@ -216,16 +226,19 @@
         <article class="caso revela">
           <div class="topo"><div class="avatar" style="background:#bff3f5;color:#1d6b70">BR</div><div><h3>Espaço BR Beauty</h3><div class="seg">Cílios e sobrancelhas</div></div></div>
           <p>Criação de conteúdo e estratégia para o segmento de estética, destacando a qualidade dos serviços e aumentando o engajamento do perfil.</p>
+          <a class="perfil" href="https://www.instagram.com/espaco.brbeauty/" target="_blank" rel="noopener">Ver perfil no Instagram →</a>
           <div class="chips"><span class="chip">Social media</span><span class="chip">Identidade visual</span><span class="chip az">100% orgânico</span></div>
         </article>
         <article class="caso revela">
           <div class="topo"><div class="avatar" style="background:#ffe1a8;color:#7a4b00">TG</div><div><h3>Tays Gabin</h3><div class="seg">Terapeuta podal</div></div></div>
           <p>Estratégia focada em construir autoridade profissional. Resultado: crescimento do perfil, mais alcance e aumento na procura por atendimentos.</p>
+          <a class="perfil" href="https://www.instagram.com/taysgabin_terapeutapodal_/" target="_blank" rel="noopener">Ver perfil no Instagram →</a>
           <div class="chips"><span class="chip">Posicionamento</span><span class="chip">Autoridade</span><span class="chip az">100% orgânico</span></div>
         </article>
         <article class="caso revela">
           <div class="topo"><div class="avatar" style="background:#d9d2ff;color:#3b2a8f">EC</div><div><h3>Espaço Efraim Coworking</h3><div class="seg">Coworking</div></div></div>
           <p>Conteúdo que destaca a estrutura e os diferenciais do espaço, posicionando a marca como referência em ambiente colaborativo e networking.</p>
+          <a class="perfil" href="https://www.instagram.com/espacoefraim_cw/" target="_blank" rel="noopener">Ver perfil no Instagram →</a>
           <div class="chips"><span class="chip">Social media</span><span class="chip">Conteúdo</span><span class="chip az">100% orgânico</span></div>
         </article>
         <article class="caso largo revela">
@@ -246,6 +259,18 @@
       <div class="segmentos revela">
         <span>Saúde</span><span>Esportes</span><span>Beleza</span><span>Moda</span><span>Coworking</span><span>Empresas</span><span>Igrejas</span><span>Personalizados</span><span>Bebês</span><span>Clipes</span>
       </div>
+    </div>
+  </section>
+
+
+  <section id="videos" style="padding-top:0">
+    <div class="wrap">
+      <div class="titulo revela">
+        <span class="tag">Vídeos</span>
+        <h2>Alguns dos nossos Reels</h2>
+        <p>Captação, roteiro e edição feitos pela nossa equipe. Toque para assistir.</p>
+      </div>
+      <div class="reels"><a class="reel revela" href="https://www.instagram.com/reel/DdcIuPZhUA0/" target="_blank" rel="noopener"><div class="play"></div><span>Reel 01</span><small>Assistir no Instagram</small></a><a class="reel revela" href="https://www.instagram.com/reel/DcBlLbdRh3E/" target="_blank" rel="noopener"><div class="play"></div><span>Reel 02</span><small>Assistir no Instagram</small></a><a class="reel revela" href="https://www.instagram.com/reel/DQVD052DoQE/" target="_blank" rel="noopener"><div class="play"></div><span>Reel 03</span><small>Assistir no Instagram</small></a><a class="reel revela" href="https://www.instagram.com/reel/Dfuej_jRX9q/" target="_blank" rel="noopener"><div class="play"></div><span>Reel 04</span><small>Assistir no Instagram</small></a><a class="reel revela" href="https://www.instagram.com/reel/DgOBUxCsjkj/" target="_blank" rel="noopener"><div class="play"></div><span>Reel 05</span><small>Assistir no Instagram</small></a><a class="reel revela" href="https://www.instagram.com/reel/DgYA5DBNh0b/" target="_blank" rel="noopener"><div class="play"></div><span>Reel 06</span><small>Assistir no Instagram</small></a></div>
     </div>
   </section>
 
