@@ -438,6 +438,7 @@ $("#dlg-tarefa").onclose = async () => {
 function abrirResultado(r){
   const f = $("#form-resultado"); opcoesClientes(f.cliente_id, false);
   preencher(f, r ? { ...r, mes: r.mes.slice(0,7) } : { mes: hoje().slice(0,7) });
+  if (!r && !f.cliente_id.value && f.cliente_id.options.length) f.cliente_id.selectedIndex = 0;
   $("#dlg-resultado").returnValue = ""; $("#dlg-resultado").showModal();
 }
 $("#dlg-resultado").onclose = async () => {
