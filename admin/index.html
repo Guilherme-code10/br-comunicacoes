@@ -84,6 +84,24 @@ dialog h2{font-size:1.4rem;margin-bottom:6px}
 dialog .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;z-index:50}
+#relatorio{position:fixed;inset:0;background:#fff;z-index:40;overflow:auto}
+.rel{max-width:760px;margin:0 auto;padding:40px 28px 60px}
+.rel-barra{position:sticky;top:0;background:var(--tinta);padding:12px 16px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.rel-barra select{width:auto;padding:8px 10px}
+.rel-cab{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--rosa);padding-bottom:18px;margin-bottom:26px;gap:12px}
+.rel-cab .marca{font-family:"Fraunces",serif;font-size:1.3rem}.rel-cab .marca span{color:var(--rosa)}
+.rel h1{font-size:2.1rem;line-height:1.1}
+.rel .mes{color:var(--cinza);margin-top:4px}
+.rel-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.rel-num{border:1px solid var(--linha);border-radius:18px;padding:18px;background:var(--fundo)}
+.rel-num strong{display:block;font-family:"Fraunces",serif;font-size:2rem}
+.rel-num .var{font-weight:700;font-size:.9rem}.var.sobe{color:var(--ok)}.var.desce{color:var(--erro)}
+.rel h2{font-size:1.25rem;margin:28px 0 10px}
+.rel ul{padding-left:20px;color:var(--tinta)}.rel li{margin:6px 0}
+.rel .destaque{background:var(--rosa-c);border-radius:16px;padding:18px;font-size:1.05rem}
+.rel .rodape-rel{margin-top:40px;color:var(--cinza);font-size:.85rem;text-align:center}
+@media print{body>*:not(#relatorio){display:none!important}#relatorio{position:static}.rel-barra{display:none}.rel{padding:0}}
+@media(max-width:600px){.rel-nums{grid-template-columns:1fr}}
 @media(max-width:700px){.resumo{grid-template-columns:1fr 1fr}.kanban{grid-template-columns:repeat(4,80%)}.topo small{display:none}}
 </style>
 </head>
@@ -100,8 +118,22 @@ dialog .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
     <div id="campo-nome" class="oculto"><label for="nome">Seu nome</label><input id="nome" autocomplete="name"></div>
     <button class="btn" id="btn-login">Entrar</button>
     <button type="button" class="troca" id="troca-modo">Primeiro acesso? Criar conta</button>
+    <button type="button" class="troca" id="esqueci" style="margin-top:4px;color:var(--cinza);font-weight:500">Esqueci minha senha</button>
     <div class="msg" id="login-msg"></div>
   </form>
+</section>
+
+<section id="tela-senha" class="oculto">
+  <div style="min-height:100vh;display:grid;place-items:center;padding:24px">
+    <form class="caixa" id="form-senha">
+      <h1>Nova senha</h1>
+      <p>Escolha uma nova senha para entrar no painel.</p>
+      <label for="nova-senha">Nova senha</label>
+      <input id="nova-senha" type="password" required minlength="6" autocomplete="new-password">
+      <button class="btn">Salvar senha</button>
+      <div class="msg" id="senha-msg"></div>
+    </form>
+  </div>
 </section>
 
 <section id="tela-espera" class="oculto">
@@ -126,6 +158,8 @@ dialog .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
     <main id="conteudo"></main>
   </div>
 </section>
+
+<div id="relatorio" class="oculto"></div>
 
 <dialog id="dlg-cliente"><form method="dialog" id="form-cliente">
   <h2 id="dlg-cliente-titulo">Cliente</h2>
@@ -179,7 +213,7 @@ const ETAPAS = [["a_fazer","A fazer"],["em_producao","Em produção"],["aprovaca
 let estado = { aba: "inicio", clientes: [], tarefas: [], resultados: [], equipe: [], user: null };
 let modoCadastro = false;
 
-function mostrar(id){ ["tela-login","tela-espera","tela-app"].forEach(t => $("#"+t).classList.toggle("oculto", t !== id)); }
+function mostrar(id){ ["tela-login","tela-senha","tela-espera","tela-app"].forEach(t => $("#"+t).classList.toggle("oculto", t !== id)); }
 
 // ---------- login ----------
 $("#troca-modo").onclick = () => {
@@ -208,9 +242,27 @@ function traduz(m){
   if (/at least 6/i.test(m)) return "A senha precisa ter pelo menos 6 caracteres.";
   return m;
 }
+$("#esqueci").onclick = async () => {
+  const email = $("#email").value.trim();
+  if (!email) { $("#login-msg").textContent = "Digite seu e-mail acima e toque de novo em \"Esqueci minha senha\"."; return; }
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  $("#login-msg").textContent = error ? traduz(error.message) : "Enviamos um link para seu e-mail. Abra e crie a nova senha.";
+};
+$("#form-senha").onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await sb.auth.updateUser({ password: $("#nova-senha").value });
+  if (error) { $("#senha-msg").textContent = traduz(error.message); return; }
+  recuperando = false; estado.user = null; toast("Senha alterada ✓");
+  iniciar((await sb.auth.getSession()).data.session);
+};
 document.querySelectorAll("[data-sair]").forEach(b => b.onclick = () => sb.auth.signOut());
 
-sb.auth.onAuthStateChange((_ev, session) => iniciar(session));
+let recuperando = false;
+sb.auth.onAuthStateChange((ev, session) => {
+  if (ev === "PASSWORD_RECOVERY") { recuperando = true; mostrar("tela-senha"); return; }
+  if (recuperando) return;
+  setTimeout(() => iniciar(session), 0);
+});
 async function iniciar(session){
   if (!session) { estado.user = null; mostrar("tela-login"); return; }
   if (estado.user?.id === session.user.id) return;
@@ -307,7 +359,7 @@ function clientes(){
     <div class="linha"><span>Pagamento</span><span>${c.dia_pagamento ? "todo dia " + c.dia_pagamento : "—"}</span></div>
     <div class="linha"><span>Programado até</span><span>${c.programado_ate ? dataBR(c.programado_ate) : "—"}</span></div>
     ${c.servicos?.length ? `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${c.servicos.map(s => `<span class="selo az">${esc(s)}</span>`).join("")}</div>` : ""}
-    <div class="acoes"><button class="btn peq sec" data-editar-cliente="${c.id}">Editar</button></div>
+    <div class="acoes"><button class="btn peq sec" data-editar-cliente="${c.id}">Editar</button><button class="btn peq" data-relatorio="${c.id}">Relatório</button></div>
   </div>`).join("") || '<div class="vazio">Nenhum cliente ainda.</div>'}</div>`;
 }
 
@@ -315,7 +367,7 @@ function resultados(){
   return `<div class="cab"><h2>Resultados</h2><button class="btn" data-novo-resultado>+ Resultado</button></div>
   <p class="sub" style="margin:-6px 0 14px;color:var(--cinza)">Anote os números de cada cliente todo mês. Marque "no site" para aparecer no site público (valores nunca aparecem).</p>
   ${estado.resultados.length ? `<div class="tabela"><table><thead><tr><th>Cliente</th><th>Mês</th><th>Seguidores</th><th>Alcance</th><th>Mensagens</th><th>Site</th><th></th></tr></thead><tbody>
-  ${estado.resultados.map(r => `<tr><td>${esc(nomeCliente(r.cliente_id))}</td><td>${mesBR(r.mes)}</td><td>${r.seguidores ?? "—"}</td><td>${r.alcance ?? "—"}</td><td>${r.mensagens ?? "—"}</td><td>${r.mostrar_no_site ? '<span class="selo ok">no site</span>' : '<span class="selo">interno</span>'}</td><td><button class="btn peq sec" data-editar-resultado="${r.id}">Editar</button></td></tr>`).join("")}
+  ${estado.resultados.map(r => `<tr><td>${esc(nomeCliente(r.cliente_id))}</td><td>${mesBR(r.mes)}</td><td>${r.seguidores ?? "—"}</td><td>${r.alcance ?? "—"}</td><td>${r.mensagens ?? "—"}</td><td>${r.mostrar_no_site ? '<span class="selo ok">no site</span>' : '<span class="selo">interno</span>'}</td><td style="white-space:nowrap"><button class="btn peq sec" data-editar-resultado="${r.id}">Editar</button> <button class="btn peq" data-relatorio="${r.cliente_id}" data-mes="${r.mes}">Relatório</button></td></tr>`).join("")}
   </tbody></table></div>` : '<div class="vazio">Nenhum resultado ainda. Comece anotando os números deste mês de cada cliente.</div>'}`;
 }
 
@@ -377,7 +429,43 @@ $("#dlg-resultado").onclose = async () => {
   await salvar("resultados", d);
 };
 
+function abrirRelatorio(clienteId, mes){
+  const c = estado.clientes.find(x => x.id === clienteId); if (!c) return;
+  const lista = estado.resultados.filter(r => r.cliente_id === clienteId).sort((a, b) => b.mes.localeCompare(a.mes));
+  if (!lista.length) { toast("Lance um resultado deste cliente primeiro (aba Resultados)."); return; }
+  const atual = lista.find(r => r.mes === mes) || lista[0];
+  const anterior = lista.find(r => r.mes < atual.mes);
+  const fim = new Date(new Date(atual.mes + "T12:00").getFullYear(), new Date(atual.mes + "T12:00").getMonth() + 1, 1).toISOString().slice(0,10);
+  const feitas = estado.tarefas.filter(t => t.cliente_id === clienteId && t.etapa === "concluido" && t.concluido_em && t.concluido_em.slice(0,10) >= atual.mes && t.concluido_em.slice(0,10) < fim);
+  const fmt = n => n == null ? "—" : Number(n).toLocaleString("pt-BR");
+  const varia = (a, b) => {
+    if (a == null || b == null || b === 0) return "";
+    const p = Math.round((a - b) / b * 100);
+    return `<span class="var ${p >= 0 ? "sobe" : "desce"}">${p >= 0 ? "▲ +" : "▼ "}${p}% vs mês anterior</span>`;
+  };
+  const num = (rot, campo) => `<div class="rel-num"><small>${rot}</small><strong>${fmt(atual[campo])}</strong>${anterior ? varia(atual[campo], anterior[campo]) : ""}</div>`;
+  $("#relatorio").innerHTML = `
+    <div class="rel-barra">
+      <select id="rel-mes" aria-label="Mês do relatório">${lista.map(r => `<option value="${r.mes}" ${r.mes === atual.mes ? "selected" : ""}>${mesBR(r.mes)}</option>`).join("")}</select>
+      <button class="btn peq" id="rel-imprimir">Salvar PDF / Imprimir</button>
+      <button class="btn peq sec" id="rel-fechar">Fechar</button>
+    </div>
+    <article class="rel">
+      <div class="rel-cab"><div><h1>${esc(c.nome)}</h1><div class="mes">Relatório de ${mesBR(atual.mes)}</div></div><div class="marca">BR <span>Comunicações</span></div></div>
+      <div class="rel-nums">${num("Seguidores", "seguidores")}${num("Alcance", "alcance")}${num("Mensagens / contatos", "mensagens")}</div>
+      ${atual.destaque ? `<h2>Destaque do mês</h2><div class="destaque">${esc(atual.destaque)}</div>` : ""}
+      <h2>O que entregamos</h2>
+      ${feitas.length ? `<ul>${feitas.map(t => `<li>${esc(t.titulo)}</li>`).join("")}</ul>` : `<p class="sub">${(c.servicos || []).length ? "Serviços do mês: " + c.servicos.map(esc).join(", ") + "." : "Gestão completa das redes sociais."}</p>`}
+      <div class="rodape-rel">BR Comunicações · @br.comunicacoes · Conteúdo que conecta. Marcas que vendem.</div>
+    </article>`;
+  $("#relatorio").classList.remove("oculto");
+  $("#rel-fechar").onclick = () => $("#relatorio").classList.add("oculto");
+  $("#rel-imprimir").onclick = () => window.print();
+  $("#rel-mes").onchange = e => abrirRelatorio(clienteId, e.target.value);
+}
+
 function ligar(){
+  document.querySelectorAll("[data-relatorio]").forEach(b => b.onclick = () => abrirRelatorio(b.dataset.relatorio, b.dataset.mes));
   document.querySelectorAll("[data-nova-tarefa]").forEach(b => b.onclick = () => abrirTarefa());
   document.querySelectorAll("[data-novo-cliente]").forEach(b => b.onclick = () => abrirCliente());
   document.querySelectorAll("[data-novo-resultado]").forEach(b => b.onclick = () => abrirResultado());
