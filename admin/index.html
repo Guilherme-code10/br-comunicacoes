@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2a1622">
 <title>Painel · BR Comunicações</title>
+<link rel="icon" href="../assets/logo-br.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -109,6 +110,7 @@ dialog .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
 
 <section id="tela-login" class="oculto">
   <form class="caixa" id="form-login">
+    <img src="../assets/logo-br.svg" alt="" width="64" height="64" style="display:block;margin-bottom:14px">
     <h1>BR <span>Comunicações</span></h1>
     <p id="login-sub">Entre no painel da equipe.</p>
     <label for="email">E-mail</label>
@@ -139,6 +141,7 @@ dialog .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
 <section id="tela-espera" class="oculto">
   <div id="tela-login-like" style="min-height:100vh;display:grid;place-items:center;padding:24px">
     <div class="caixa">
+      <img src="../assets/logo-br.svg" alt="" width="56" height="56" style="display:block;margin-bottom:14px">
       <h1>Quase lá ✨</h1>
       <p>Sua conta foi criada, mas ainda precisa ser liberada para a equipe. Avise o Guilherme para liberar seu acesso.</p>
       <button class="btn sec" data-sair>Sair</button>
@@ -147,7 +150,7 @@ dialog .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
 </section>
 
 <section id="tela-app" class="oculto">
-  <header class="topo"><div class="wrap"><h1>BR <span>Painel</span></h1><div><small id="ola"></small><button class="btn peq sec" data-sair>Sair</button></div></div></header>
+  <header class="topo"><div class="wrap"><h1 style="display:flex;align-items:center;gap:10px"><img src="../assets/logo-br.svg" alt="" width="34" height="34">BR <span>Painel</span></h1><div><small id="ola"></small><button class="btn peq sec" data-sair>Sair</button></div></div></header>
   <div class="wrap">
     <nav class="abas" role="tablist">
       <button class="aba" role="tab" data-aba="inicio" aria-selected="true">Início</button>
@@ -451,7 +454,7 @@ function abrirRelatorio(clienteId, mes){
       <button class="btn peq sec" id="rel-fechar">Fechar</button>
     </div>
     <article class="rel">
-      <div class="rel-cab"><div><h1>${esc(c.nome)}</h1><div class="mes">Relatório de ${mesBR(atual.mes)}</div></div><div class="marca">BR <span>Comunicações</span></div></div>
+      <div class="rel-cab"><div><h1>${esc(c.nome)}</h1><div class="mes">Relatório de ${mesBR(atual.mes)}</div></div><div class="marca" style="display:flex;align-items:center;gap:8px"><img src="../assets/logo-br.svg" alt="" width="36" height="36">BR <span>Comunicações</span></div></div>
       <div class="rel-nums">${num("Seguidores", "seguidores")}${num("Alcance", "alcance")}${num("Mensagens / contatos", "mensagens")}</div>
       ${atual.destaque ? `<h2>Destaque do mês</h2><div class="destaque">${esc(atual.destaque)}</div>` : ""}
       <h2>O que entregamos</h2>
