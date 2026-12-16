@@ -179,6 +179,12 @@ dialog .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
   <div class="duas"><div><label>Feed programado até</label><input name="programado_ate" type="date"></div><div><label>Vídeos programados até</label><input name="videos_ate" type="date"></div></div>
   <label>Observações</label><textarea name="observacoes" rows="3"></textarea>
   <label class="check"><input type="checkbox" name="ativo" checked> Cliente ativo</label>
+  <fieldset style="border:1px solid var(--linha);border-radius:14px;padding:4px 14px 14px;margin-top:16px">
+    <legend style="font-weight:700;font-size:.85rem;color:var(--cinza);padding:0 6px">Site público</legend>
+    <label class="check"><input type="checkbox" name="publico"> Mostrar este cliente no site</label>
+    <label>Texto sobre o trabalho (aparece no site)</label><textarea name="descricao" rows="3" placeholder="O que a BR faz por esse cliente"></textarea>
+    <label>Links dos Reels (um por linha)</label><textarea name="reels" rows="3" placeholder="https://www.instagram.com/reel/..."></textarea>
+  </fieldset>
   <div class="rodape"><button class="btn sec" value="cancelar" formnovalidate>Cancelar</button><button class="btn" value="salvar">Salvar</button></div>
 </form></dialog>
 
@@ -362,7 +368,7 @@ function producao(){
 function clientes(){
   return `<div class="cab"><h2>Clientes</h2><button class="btn" data-novo-cliente>+ Cliente</button></div>
   <div class="cards">${estado.clientes.map(c => `<div class="card">
-    <h3>${esc(c.nome)} ${c.ativo ? "" : '<span class="selo">inativo</span>'}</h3>
+    <h3>${esc(c.nome)} ${c.ativo ? "" : '<span class="selo">inativo</span>'} ${c.publico ? '<span class="selo ok">no site</span>' : ""}</h3>
     <div class="sub">${esc(c.segmento || "")}${c.instagram ? ` · <a href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">@${esc(c.instagram)}</a>` : ""}</div>
     <div class="linha"><span>Mensalidade</span><strong>${brl(c.valor_mensal)}</strong></div>
     <div class="linha"><span>Pagamento</span><span>${c.dia_pagamento ? "todo dia " + c.dia_pagamento : "—"}</span></div>
@@ -395,7 +401,7 @@ async function salvar(tabela, dados){
 }
 
 function abrirCliente(c = { ativo: true }){
-  const f = $("#form-cliente"); preencher(f, { ...c, servicos: (c.servicos || []).join(", ") });
+  const f = $("#form-cliente"); preencher(f, { ...c, servicos: (c.servicos || []).join(", "), reels: (c.reels || []).join("\n") });
   $("#dlg-cliente-titulo").textContent = c.id ? "Editar cliente" : "Novo cliente";
   $("#dlg-cliente").returnValue = ""; $("#dlg-cliente").showModal();
 }
@@ -404,6 +410,7 @@ $("#dlg-cliente").onclose = async () => {
   const d = ler($("#form-cliente"));
   d.servicos = d.servicos ? d.servicos.split(",").map(s => s.trim()).filter(Boolean) : [];
   if (d.instagram) d.instagram = d.instagram.replace(/^@/, "").trim();
+  d.reels = d.reels ? d.reels.split(/\s+/).map(x => x.trim()).filter(x => /instagram\.com\/(reel|p)\//.test(x)) : [];
   await salvar("clientes", d);
 };
 

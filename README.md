@@ -1,6 +1,6 @@
 # BR Comunicações
 
-- `/` — site público da agência BR Comunicações.
+- Site público: `index.html`, `servicos.html`, `clientes.html`, `cliente.html?c=<id>`, `sobre.html`, `contato.html` (gerados por `tools/gerar_site.py`; clientes e resultados vêm do painel).
 - `/admin/` — painel da equipe (login, clientes, produção, resultados) com Supabase.
 - `/admin-antigo/` — organizador antigo (dados salvos no navegador).
 - `supabase/schema.sql` — estrutura do banco.

@@ -71,3 +71,9 @@ create or replace view public.vitrine with (security_invoker = false) as
   where r.mostrar_no_site and c.ativo;
 revoke all on public.vitrine from anon, authenticated;
 grant select on public.vitrine to anon, authenticated;
+
+-- Site público (migração site_publico)
+alter table public.clientes add column if not exists publico boolean not null default false;
+alter table public.clientes add column if not exists descricao text;
+alter table public.clientes add column if not exists reels text[] not null default '{}';
+-- Funções públicas: site_clientes() e vitrine() (com cliente_id), ambas só com clientes publico e ativo.
