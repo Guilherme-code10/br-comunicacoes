@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+import time
+VERSAO = str(int(time.time()))
 REELS = re.findall(r'instagram\.com/reel/([A-Za-z0-9_-]+)/', (RAIZ / "tools" / "reels.txt").read_text())
 
 MENU = [("/", "Início"), ("/servicos/", "Serviços"), ("/clientes/", "Clientes"),
@@ -30,7 +32,7 @@ def head(titulo, descricao):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=__V__">
 </head>
 <body>
 '''
@@ -61,7 +63,7 @@ FOOTER = '''
 <a class="zap" data-zap href="/contato/" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
 </a>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v=__V__"></script>
 </body>
 </html>
 '''
@@ -73,7 +75,7 @@ def pagina(nome, titulo, descricao, corpo):
     rota = ROTA[nome]
     destino = RAIZ / rota.strip("/") / "index.html" if rota != "/" else RAIZ / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(head(titulo, descricao) + header(rota) + "<main>\n" + corpo + "\n</main>\n" + FOOTER)
+    destino.write_text((head(titulo, descricao) + header(rota) + "<main>\n" + corpo + "\n</main>\n" + FOOTER).replace("__V__", VERSAO))
     if nome != "index.html":  # endereço antigo .html redireciona para o novo
         (RAIZ / nome).write_text(f'<!DOCTYPE html><meta charset="utf-8"><title>{titulo}</title><meta http-equiv="refresh" content="0; url={rota}"><script>location.replace("{rota}" + location.search)</script><a href="{rota}">{titulo}</a>')
 
