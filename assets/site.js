@@ -42,7 +42,7 @@
 
   const cartaoCliente = c => {
     const [bg, fg] = cor(c.nome);
-    return `<a class="caso revela" href="cliente.html?c=${c.id}">
+    return `<a class="caso revela" href="/cliente/?c=${c.id}">
       <div class="topo"><div class="avatar" style="background:${bg};color:${fg}">${esc(iniciais(c.nome))}</div><div><h3>${esc(c.nome)}</h3><div class="seg">${esc(c.segmento || "")}</div></div></div>
       ${c.descricao ? `<p>${esc(c.descricao)}</p>` : ""}
       <div class="chips">${(c.servicos || []).slice(0, 3).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
@@ -50,7 +50,7 @@
   };
   const cartaoResultado = r => {
     const nums = [["seguidores", r.seguidores], ["de alcance", r.alcance], ["mensagens", r.mensagens]].filter(([, v]) => v != null);
-    return `<a class="servico revela resultado" href="cliente.html?c=${r.cliente_id}"><h3>${esc(r.nome)}</h3><p>${esc(r.segmento || "")} · ${mesBR(r.mes)}</p>
+    return `<a class="servico revela resultado" href="/cliente/?c=${r.cliente_id}"><h3>${esc(r.nome)}</h3><p>${esc(r.segmento || "")} · ${mesBR(r.mes)}</p>
       ${nums.map(([l, v]) => `<div class="res"><div class="res-num">${fmt(v)}</div><small>${l}</small></div>`).join("")}
       ${r.destaque ? `<p class="dest">${esc(r.destaque)}</p>` : ""}</a>`;
   };
@@ -90,7 +90,7 @@
     if (alvo) {
       const id = new URLSearchParams(location.search).get("c");
       const c = clientes.find(x => x.id === id);
-      if (!c) { alvo.innerHTML = '<section class="topo-pagina"><div class="wrap"><h1>Cliente não encontrado</h1><p><a class="link-seta" href="clientes.html">← Ver todos os clientes</a></p></div></section>'; return; }
+      if (!c) { alvo.innerHTML = '<section class="topo-pagina"><div class="wrap"><h1>Cliente não encontrado</h1><p><a class="link-seta" href="/clientes/">← Ver todos os clientes</a></p></div></section>'; return; }
       document.title = `${c.nome} | BR Comunicações`;
       const [bg, fg] = cor(c.nome);
       const hist = resultados.filter(r => r.cliente_id === c.id).sort((a, b) => a.mes.localeCompare(b.mes));
@@ -104,7 +104,7 @@
       alvo.innerHTML = `
         <section class="topo-pagina cliente-topo">
           <div class="wrap">
-            <a class="link-seta volta" href="clientes.html">← Todos os clientes</a>
+            <a class="link-seta volta" href="/clientes/">← Todos os clientes</a>
             <div class="cli-cab"><div class="avatar grande" style="background:${bg};color:${fg}">${esc(iniciais(c.nome))}</div>
               <div><span class="tag">${esc(c.segmento || "Cliente")}</span><h1>${esc(c.nome)}</h1>
               ${c.instagram ? `<a class="link-seta" href="https://www.instagram.com/${esc(c.instagram)}/" target="_blank" rel="noopener">@${esc(c.instagram)} no Instagram →</a>` : ""}</div></div>
