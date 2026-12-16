@@ -23,6 +23,7 @@ create table if not exists public.clientes (
   valor_mensal numeric(10,2),
   dia_pagamento smallint check (dia_pagamento between 1 and 31),
   programado_ate date,
+  videos_ate date,
   observacoes text,
   ativo boolean not null default true,
   criado_em timestamptz not null default now()

@@ -176,7 +176,7 @@ dialog .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
   <label>Contato (WhatsApp / responsável)</label><input name="contato">
   <label>Serviços (separados por vírgula)</label><input name="servicos" placeholder="social media, vídeos, tráfego">
   <div class="duas"><div><label>Valor mensal (R$)</label><input name="valor_mensal" type="number" step="0.01" min="0"></div><div><label>Dia do pagamento</label><input name="dia_pagamento" type="number" min="1" max="31"></div></div>
-  <label>Conteúdo programado até</label><input name="programado_ate" type="date">
+  <div class="duas"><div><label>Feed programado até</label><input name="programado_ate" type="date"></div><div><label>Vídeos programados até</label><input name="videos_ate" type="date"></div></div>
   <label>Observações</label><textarea name="observacoes" rows="3"></textarea>
   <label class="check"><input type="checkbox" name="ativo" checked> Cliente ativo</label>
   <div class="rodape"><button class="btn sec" value="cancelar" formnovalidate>Cancelar</button><button class="btn" value="salvar">Salvar</button></div>
@@ -328,7 +328,9 @@ function inicio(){
   const ativos = estado.clientes.filter(c => c.ativo);
   const receita = ativos.reduce((s, c) => s + (Number(c.valor_mensal) || 0), 0);
   const limite = new Date(Date.now() + 7 * 864e5).toISOString().slice(0,10);
-  const radar = ativos.filter(c => !c.programado_ate || c.programado_ate <= limite);
+  const vence = c => [c.programado_ate, c.videos_ate].filter(Boolean).sort()[0];
+  const radar = ativos.filter(c => !c.programado_ate || c.programado_ate <= limite || (c.videos_ate && c.videos_ate <= limite)).sort((a, b) => (vence(a) || "").localeCompare(vence(b) || ""));
+  const seloData = (rot, d) => d ? `<span class="selo ${d < hoje() ? "erro" : d <= limite ? "alerta" : "ok"}">${rot} ${d < hoje() ? "venceu " : "até "}${dataBR(d)}</span>` : "";
   const diaHoje = new Date().getDate();
   const pagamentos = ativos.filter(c => c.dia_pagamento && c.dia_pagamento >= diaHoje && c.dia_pagamento <= diaHoje + 7);
   return `
@@ -341,8 +343,8 @@ function inicio(){
   </div>
   <div class="cards">
     <div class="card"><h3>Para hoje</h3>${hojeT.map(cartaoTarefa).join("") || '<p class="sub">Nada atrasado. ✨</p>'}</div>
-    <div class="card"><h3>No radar</h3><p class="sub">Clientes com conteúdo programado vencendo em até 7 dias.</p>
-      ${radar.map(c => `<div class="linha"><span>${esc(c.nome)}</span><span class="selo ${c.programado_ate && c.programado_ate >= hoje() ? "alerta" : "erro"}">${c.programado_ate ? "até " + dataBR(c.programado_ate) : "sem programação"}</span></div>`).join("") || '<p class="sub" style="margin-top:10px">Tudo programado.</p>'}</div>
+    <div class="card"><h3>No radar</h3><p class="sub">Feed ou vídeos vencidos ou vencendo em até 7 dias.</p>
+      ${radar.map(c => `<div class="linha" style="align-items:center"><span>${esc(c.nome)}</span><span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">${c.programado_ate ? seloData("feed", c.programado_ate) : '<span class="selo erro">sem feed</span>'}${seloData("vídeos", c.videos_ate)}</span></div>`).join("") || '<p class="sub" style="margin-top:10px">Tudo programado.</p>'}</div>
     <div class="card"><h3>Pagamentos da semana</h3>
       ${pagamentos.map(c => `<div class="linha"><span>${esc(c.nome)} · dia ${c.dia_pagamento}</span><strong>${brl(c.valor_mensal)}</strong></div>`).join("") || '<p class="sub" style="margin-top:10px">Nenhum pagamento nos próximos 7 dias.</p>'}</div>
   </div>`;
@@ -364,7 +366,8 @@ function clientes(){
     <div class="sub">${esc(c.segmento || "")}${c.instagram ? ` · <a href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">@${esc(c.instagram)}</a>` : ""}</div>
     <div class="linha"><span>Mensalidade</span><strong>${brl(c.valor_mensal)}</strong></div>
     <div class="linha"><span>Pagamento</span><span>${c.dia_pagamento ? "todo dia " + c.dia_pagamento : "—"}</span></div>
-    <div class="linha"><span>Programado até</span><span>${c.programado_ate ? dataBR(c.programado_ate) : "—"}</span></div>
+    <div class="linha"><span>Feed até</span><span>${c.programado_ate ? dataBR(c.programado_ate) : "—"}</span></div>
+    <div class="linha"><span>Vídeos até</span><span>${c.videos_ate ? dataBR(c.videos_ate) : "—"}</span></div>
     ${c.servicos?.length ? `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${c.servicos.map(s => `<span class="selo az">${esc(s)}</span>`).join("")}</div>` : ""}
     <div class="acoes"><button class="btn peq sec" data-editar-cliente="${c.id}">Editar</button><button class="btn peq" data-relatorio="${c.id}">Relatório</button></div>
   </div>`).join("") || '<div class="vazio">Nenhum cliente ainda.</div>'}</div>`;
