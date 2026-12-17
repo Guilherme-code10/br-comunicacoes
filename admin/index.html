@@ -324,7 +324,7 @@ function cartaoTarefa(t){
     <div class="mover">
       ${i > 0 ? `<button data-mover="${t.id}" data-para="${ETAPAS[i-1][0]}">← ${ETAPAS[i-1][1]}</button>` : ""}
       ${i < ETAPAS.length - 1 ? `<button data-mover="${t.id}" data-para="${ETAPAS[i+1][0]}">${ETAPAS[i+1][1]} →</button>` : `<button data-mover="${t.id}" data-para="concluido">Concluir ✓</button>`}
-      <button data-editar-tarefa="${t.id}" aria-label="Editar">✎</button>
+      <button data-editar-tarefa="${t.id}">Editar</button>
     </div></div>`;
 }
 
